@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { theme } from "$lib/theme.svelte";
-  import { SunIcon, MoonIcon } from "$lib/components/icons";
+  import { theme } from "#lib/theme.svelte.ts";
+  import { SunIcon, MoonIcon } from "#lib/components/icons/index.ts";
 
   const isDark = $derived(theme.resolved === "dark");
   const label = $derived(isDark ? "Switch to light theme" : "Switch to dark theme");

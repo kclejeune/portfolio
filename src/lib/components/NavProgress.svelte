@@ -1,6 +1,6 @@
 <script lang="ts">
   import { navigating } from "$app/state";
-  import { sections, siteConfig } from "$lib/config";
+  import { sections, siteConfig } from "#lib/config.ts";
 
   // Slow loads (e.g. /projects waiting on GitHub) keep the old page up; show
   // progress after a delay so fast navigations don't flash it.

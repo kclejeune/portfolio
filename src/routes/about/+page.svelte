@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { dev } from "$app/environment";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import { currentJob as current, formatMonthYear } from "$lib/data/jobs";
-  import { links } from "$lib/config";
+  import { dev } from "$app/env";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import { currentJob as current, formatMonthYear } from "#lib/data/jobs.ts";
+  import { links } from "#lib/config.ts";
 
   const focusAreas = [
     "Distributed systems",

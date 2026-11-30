@@ -2,10 +2,10 @@
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import type { TwistyPlayer } from "cubing/twisty";
-  import { browser } from "$app/environment";
-  import CubeIllustration from "$lib/components/CubeIllustration.svelte";
-  import CubePicker, { pickScramble } from "$lib/components/CubePicker.svelte";
-  import { camera, scrambleFeed, type ScrambledCube, type SolvedScramble } from "$lib/data/cube";
+  import { browser } from "$app/env";
+  import CubeIllustration from "#lib/components/CubeIllustration.svelte";
+  import CubePicker, { pickScramble } from "#lib/components/CubePicker.svelte";
+  import { camera, scrambleFeed, type ScrambledCube, type SolvedScramble } from "#lib/data/cube.ts";
 
   // A prerendered pool of scrambles, drawn statically until the 3D player
   // loads and continues from the one picked for this visit.

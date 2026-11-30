@@ -7,11 +7,6 @@ declare global {
       get<T = unknown>(key: string, type: "json"): Promise<T | null>;
       put(key: string, value: string): Promise<void>;
     }
-
-    interface Platform {
-      env?: { GITHUB_CACHE?: KVNamespace };
-      context?: { waitUntil(promise: Promise<unknown>): void };
-    }
   }
 }
 

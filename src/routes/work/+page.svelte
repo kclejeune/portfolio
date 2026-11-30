@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { jobs, formatMonthYear, formatDuration } from "$lib/data/jobs";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import { links, siteConfig } from "$lib/config";
+  import { jobs, formatMonthYear, formatDuration } from "#lib/data/jobs.ts";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import { links, siteConfig } from "#lib/config.ts";
 </script>
 
 <PageHeader title={siteConfig.routes.work.title}>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ContributionCalendar, ContributionLevel } from "$lib/github";
+  import type { ContributionCalendar, ContributionLevel } from "#lib/github.ts";
 
   let { calendar }: { calendar: ContributionCalendar } = $props();
 

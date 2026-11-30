@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { LanguageStat } from "$lib/github";
+  import type { LanguageStat } from "#lib/github.ts";
 
   let { languages }: { languages: LanguageStat[] } = $props();
 

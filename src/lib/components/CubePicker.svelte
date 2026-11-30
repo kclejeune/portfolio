@@ -22,7 +22,7 @@
 </script>
 
 <script lang="ts">
-  import { playerColors, type ScrambledCube } from "$lib/data/cube";
+  import { playerColors, type ScrambledCube } from "#lib/data/cube.ts";
 
   // Picks a scramble before first paint and shows it with CSS alone: defines
   // `--cube-U0`…`--cube-R8` (drawing, player colors) and `--logo-0`…`--logo-8`

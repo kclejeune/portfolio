@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { camera, type VisibleFace } from "$lib/data/cube";
+  import { camera, type VisibleFace } from "#lib/data/cube.ts";
 
   // Flat drawing of the cube through cubing.js's camera and geometry, so it
   // lines up exactly with the 3D player it stands in for. Computed once per

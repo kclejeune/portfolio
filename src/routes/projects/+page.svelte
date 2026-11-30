@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Repository } from "$lib/github";
+  import type { Repository } from "#lib/github.ts";
   import type { PageProps } from "./$types";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import ContributionHeatmap from "$lib/components/ContributionHeatmap.svelte";
-  import SkillsRadar from "$lib/components/SkillsRadar.svelte";
-  import LanguageFrecency from "$lib/components/LanguageFrecency.svelte";
-  import { skillCategories, skillDomains, skillTerms, skills } from "$lib/data/skills";
-  import { ArrowUpRightIcon, StarIcon, ForkIcon } from "$lib/components/icons";
-  import { links } from "$lib/config";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import ContributionHeatmap from "#lib/components/ContributionHeatmap.svelte";
+  import SkillsRadar from "#lib/components/SkillsRadar.svelte";
+  import LanguageFrecency from "#lib/components/LanguageFrecency.svelte";
+  import { skillCategories, skillDomains, skillTerms, skills } from "#lib/data/skills.ts";
+  import { ArrowUpRightIcon, StarIcon, ForkIcon } from "#lib/components/icons/index.ts";
+  import { links } from "#lib/config.ts";
 
   let { data }: PageProps = $props();
 

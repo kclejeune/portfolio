@@ -88,6 +88,7 @@
   --color-face-green: light-dark(#00724a, #3ccf8e);
   --color-face-orange: light-dark(#b23c00, #ff8a4c);
   --color-face-blue: light-dark(#0048a6, #7fa9ff);
+  --color-face-red: light-dark(#9f1731, #ff8597);
 
   /* The current section's colors; set per page via [data-face]. */
   --color-accent: var(--color-face-green);
@@ -119,6 +120,7 @@
      JavaScript can't run the toggle. */
   :root {
     color-scheme: light;
+    scrollbar-gutter: stable;
   }
   .dark {
     color-scheme: dark;
@@ -140,6 +142,10 @@
   [data-face="blue"] {
     --color-accent: var(--color-face-blue);
     --color-accent-sticker: var(--color-sticker-blue);
+  }
+  [data-face="red"] {
+    --color-accent: var(--color-face-red);
+    --color-accent-sticker: var(--color-sticker-red);
   }
 
   :root {

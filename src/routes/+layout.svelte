@@ -4,17 +4,26 @@
   import "@fontsource/monaspace-neon/500.css";
   import { onMount } from "svelte";
   import { page } from "$app/state";
-  import FaceGlyph from "$lib/components/FaceGlyph.svelte";
-  import NavProgress from "$lib/components/NavProgress.svelte";
-  import ThemeToggle from "$lib/components/ThemeToggle.svelte";
-  import { contacts, links, sections, siteConfig } from "$lib/config";
+  import FaceGlyph from "#lib/components/FaceGlyph.svelte";
+  import NavProgress from "#lib/components/NavProgress.svelte";
+  import ThemeToggle from "#lib/components/ThemeToggle.svelte";
+  import { contacts, links, siteConfig, visibleSections } from "#lib/config.ts";
   import SEO from "svelte-seo";
+  import type { LayoutProps } from "./$types";
   import "../app.css";
 
-  let { children } = $props();
+  let { children, data }: LayoutProps = $props();
 
-  const current = $derived(sections.findIndex((s) => page.url.pathname.startsWith(s.path)));
-  const face = $derived(sections[current]?.face ?? siteConfig.routes.home.face);
+  const sections = $derived(visibleSections(data.hasPublishedBlogPosts));
+  const current = $derived(
+    sections.findIndex(
+      (s) => page.url.pathname === s.path || page.url.pathname.startsWith(`${s.path}/`),
+    ),
+  );
+  const inBlog = $derived(page.route.id === "/blog" || page.route.id === "/blog/[slug]");
+  const face = $derived(
+    inBlog ? siteConfig.routes.blog.face : (sections[current]?.face ?? siteConfig.routes.home.face),
+  );
   const next = $derived(current === -1 ? null : sections[(current + 1) % sections.length]);
 
   const route = $derived(
@@ -30,11 +39,13 @@
   });
 </script>
 
-<SEO
-  title={route?.head.title ?? `${page.status} | ${siteConfig.name}`}
-  description={route?.head.description}
-  canonical={route?.canonicalUrl}
-/>
+{#if page.route.id !== "/blog/[slug]" || page.error}
+  <SEO
+    title={route?.head.title ?? `${page.status} | ${siteConfig.name}`}
+    description={route?.head.description}
+    canonical={route?.canonicalUrl}
+  />
+{/if}
 
 <NavProgress />
 
@@ -42,7 +53,7 @@
   <!-- Visible links preload code; data still waits for hover. -->
   <header
     data-sveltekit-preload-code="viewport"
-    class="container-page flex h-(--header-h) items-center justify-between gap-4"
+    class="container-page flex h-(--header-h) items-center justify-between gap-2 sm:gap-4"
   >
     <a
       href="/"
@@ -60,14 +71,18 @@
         <a
           href={section.path}
           data-sveltekit-preload-data
-          aria-current={active ? "page" : undefined}
-          class="flex items-center gap-2 rounded-md px-2 py-1.5 text-[0.95rem] font-medium transition-colors sm:px-2.5 {active
+          aria-current={active
+            ? page.url.pathname === section.path
+              ? "page"
+              : "location"
+            : undefined}
+          class="flex items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-medium transition-colors sm:px-2.5 sm:text-[0.95rem] {active
             ? 'text-ink'
             : 'text-muted hover:text-ink'}"
         >
           <span
             data-face={section.face}
-            class="h-2.5 w-2.5 rounded-[2.5px] bg-accent-sticker transition-opacity max-[359px]:hidden {active
+            class="hidden h-2.5 w-2.5 rounded-[2.5px] bg-accent-sticker transition-opacity min-[420px]:block {active
               ? 'opacity-100'
               : 'opacity-40 dark:opacity-60'}"
             aria-hidden="true"
@@ -84,7 +99,7 @@
     {@render children()}
   </main>
 
-  {#if next}
+  {#if next && !inBlog}
     <div class="container-page mt-20 sm:mt-24">
       <a
         href={next.path}
@@ -107,13 +122,12 @@
 
   <footer class="container-page">
     <div
-      class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted"
+      class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line py-3 text-sm text-muted"
     >
       <p>
-        &copy; {currentYear} Kennan LeJeune. Built with SvelteKit,
-        <a href={links.source} class="underline underline-offset-2 hover:text-ink"
-          >source on GitHub</a
-        >.
+        &copy; {currentYear} Kennan LeJeune
+        <span aria-hidden="true">·</span>
+        <a href={links.source} class="underline underline-offset-2 hover:text-ink">Source</a>
       </p>
       <div class="flex items-center gap-4">
         {#each contacts.filter((c) => c.href !== links.resume) as contact (contact.label)}

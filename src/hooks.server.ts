@@ -1,4 +1,4 @@
-import type { Handle } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
 
 export const handle: Handle = ({ event, resolve }) => {
   // Cloudflare answers /cdn-cgi at the edge, so only the prerenderer (following

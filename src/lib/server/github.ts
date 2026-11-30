@@ -1,6 +1,5 @@
-import { env } from "$env/dynamic/private";
-import { GITHUB_API_URL, GITHUB_USERNAME } from "$env/static/private";
-import { buildProfile, PROFILE_QUERY, type GithubProfile } from "$lib/github";
+import { GITHUB_API_KEY, GITHUB_API_URL, GITHUB_USERNAME } from "$app/env/private";
+import { buildProfile, PROFILE_QUERY, type GithubProfile } from "#lib/github.ts";
 
 const EMPTY_PROFILE: GithubProfile = {
   repos: [],
@@ -31,11 +30,11 @@ export interface LoadedProfile {
  * calendar, and aggregate stats), throwing on HTTP, GraphQL, or timeout errors.
  */
 async function fetchProfile(fetch: typeof globalThis.fetch): Promise<GithubProfile> {
-  if (!env.GITHUB_API_KEY) throw new Error("GITHUB_API_KEY is not set");
+  if (!GITHUB_API_KEY) throw new Error("GITHUB_API_KEY is not set");
   const res = await fetch(GITHUB_API_URL, {
     method: "POST",
     headers: {
-      Authorization: `bearer ${env.GITHUB_API_KEY}`,
+      Authorization: `bearer ${GITHUB_API_KEY}`,
       "User-Agent": GITHUB_USERNAME,
     },
     body: JSON.stringify({ query: PROFILE_QUERY, variables: { login: GITHUB_USERNAME } }),
@@ -54,14 +53,15 @@ async function fetchProfile(fetch: typeof globalThis.fetch): Promise<GithubProfi
 /** Fetch the profile and store it, without holding up the response on the write. */
 async function refresh(
   fetch: typeof globalThis.fetch,
-  platform: App.Platform | undefined,
+  store: App.KVNamespace | undefined,
+  waitUntil: (promise: Promise<unknown>) => void,
 ): Promise<GithubProfile> {
   const profile = await fetchProfile(fetch);
   const snapshot: Snapshot = { profile, fetchedAt: Date.now() };
-  const write = platform?.env?.GITHUB_CACHE?.put(SNAPSHOT_KEY, JSON.stringify(snapshot)).catch(
-    (e) => console.error("GitHub snapshot write error:", e),
-  );
-  if (write) platform?.context?.waitUntil(write);
+  const write = store
+    ?.put(SNAPSHOT_KEY, JSON.stringify(snapshot))
+    .catch((e) => console.error("GitHub snapshot write error:", e));
+  if (write) waitUntil(write);
   return profile;
 }
 
@@ -72,10 +72,9 @@ async function refresh(
  */
 export async function loadGithubProfile(
   fetch: typeof globalThis.fetch,
-  platform: App.Platform | undefined,
+  store: App.KVNamespace | undefined,
+  waitUntil: (promise: Promise<unknown>) => void,
 ): Promise<LoadedProfile> {
-  const store = platform?.env?.GITHUB_CACHE;
-
   const snapshot = await store?.get<Snapshot>(SNAPSHOT_KEY, "json").catch((e) => {
     console.error("GitHub snapshot read error:", e);
     return null;
@@ -83,16 +82,16 @@ export async function loadGithubProfile(
 
   if (snapshot) {
     if (Date.now() - snapshot.fetchedAt > REFRESH_AFTER_MS) {
-      const refreshing = refresh(fetch, platform).catch((e) =>
+      const refreshing = refresh(fetch, store, waitUntil).catch((e) =>
         console.error("GitHub background refresh error:", e),
       );
-      platform?.context?.waitUntil(refreshing);
+      waitUntil(refreshing);
     }
     return { profile: snapshot.profile, ok: true };
   }
 
   try {
-    return { profile: await refresh(fetch, platform), ok: true };
+    return { profile: await refresh(fetch, store, waitUntil), ok: true };
   } catch (e) {
     console.error("GitHub fetch error:", e);
     return { profile: EMPTY_PROFILE, ok: false };

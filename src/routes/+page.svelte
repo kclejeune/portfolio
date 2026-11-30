@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { PageProps } from "./$types";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import TwistyCube from "$lib/components/TwistyCube.svelte";
-  import { currentJob as current } from "$lib/data/jobs";
-  import { contacts, links, sections } from "$lib/config";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import TwistyCube from "#lib/components/TwistyCube.svelte";
+  import { currentJob as current } from "#lib/data/jobs.ts";
+  import { contacts, links, visibleSections } from "#lib/config.ts";
 
   let { data }: PageProps = $props();
+  const sections = $derived(visibleSections(data.hasPublishedBlogPosts));
 </script>
 
 <!-- From tablet up, hero and section links fill the screen below the header. -->
@@ -52,7 +53,11 @@
     class="container-page mb-20 sm:mb-28 md:mb-0 md:pb-10 short:pb-6 shorter:pb-4"
     aria-label="Sections"
   >
-    <ul class="grid gap-10 sm:grid-cols-3 sm:gap-6">
+    <ul
+      class="grid gap-10 sm:gap-6 {data.hasPublishedBlogPosts
+        ? 'sm:grid-cols-2 md:grid-cols-4'
+        : 'sm:grid-cols-3'}"
+    >
       {#each sections as section (section.path)}
         <li>
           <a

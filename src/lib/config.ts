@@ -1,4 +1,4 @@
-import { EmailIcon, GitHubIcon, LinkedInIcon, ResumeIcon } from "$lib/components/icons";
+import { EmailIcon, GitHubIcon, LinkedInIcon, ResumeIcon } from "#lib/components/icons/index.ts";
 
 const baseUrl = "https://www.kclj.io";
 
@@ -56,6 +56,17 @@ export const siteConfig = {
         description: `Open source projects, languages, and tools of ${name}, pulled from GitHub.`,
       },
     },
+    blog: {
+      path: "/blog",
+      canonicalUrl: `${baseUrl}/blog`,
+      title: "Blog",
+      face: "red",
+      blurb: "Notes and articles",
+      head: {
+        title: `Blog | ${name}`,
+        description: `Notes and articles by ${name}.`,
+      },
+    },
   },
 } as const;
 
@@ -81,4 +92,11 @@ export const sections = [
   siteConfig.routes.about,
   siteConfig.routes.work,
   siteConfig.routes.projects,
+  siteConfig.routes.blog,
 ];
+
+export function visibleSections(hasPublishedBlogPosts: boolean) {
+  return hasPublishedBlogPosts
+    ? sections
+    : sections.filter((section) => section !== siteConfig.routes.blog);
+}

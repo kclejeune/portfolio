@@ -1,5 +1,5 @@
-import { scramblePoolSize } from "$lib/data/cube";
-import { scramblePool } from "$lib/server/cube-state";
+import { scramblePoolSize } from "#lib/data/cube.ts";
+import { scramblePool } from "#lib/server/cube-state.ts";
 import type { PageServerLoad } from "./$types";
 
 // Prerendered: fresh scrambles per deploy, and no cubing.js in the browser.

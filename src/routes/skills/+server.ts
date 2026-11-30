@@ -1,5 +1,5 @@
 import { redirect } from "@sveltejs/kit";
-import { siteConfig } from "$lib/config";
+import { siteConfig } from "#lib/config.ts";
 import type { RequestHandler } from "./$types";
 
 // Merged into /projects.

@@ -5,7 +5,7 @@ import type {
   StickerColor,
   VisibleFace,
   VisibleFaces,
-} from "$lib/data/cube";
+} from "#lib/data/cube.ts";
 
 // cubing.js's net-diagram fills, by color name.
 const fillColors: Record<string, StickerColor> = {

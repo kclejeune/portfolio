@@ -7,9 +7,13 @@
     "url": "https://github.com/kclejeune/portfolio.git"
   },
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "build": "pnpm check && vite build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:native": "svelte-kit sync && SVN_ENGINE=tsrs svelte-check-native --tsconfig ./tsconfig.json --svelte-warnings bridge",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "deploy": "pnpm build && wrangler deploy",
     "dev": "vite dev",
@@ -27,33 +31,38 @@
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/mona-sans": "^5.3.0",
     "@fontsource/monaspace-neon": "^5.3.0",
-    "@sveltejs/adapter-cloudflare": "^7.2.9",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tailwindcss/vite": "^4.3.3",
+    "@sveltejs/adapter-cloudflare": "^9.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.3",
     "cubing": "^0.63.8",
-    "eslint": "^10.11.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-svelte": "^3.23.0",
+    "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.12.0",
+    "micromark": "^4.0.3",
+    "micromark-extension-gfm": "^3.0.0",
     "npm-check-updates": "^23.1.0",
     "oxfmt": "^0.71.0",
-    "svelte": "^5.57.1",
-    "svelte-check": "^4.7.6",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "svelte-check-native": "^1.12.2",
     "svelte-seo": "^2.0.0",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "tslib": "^2.8.1",
+    "tsrs": "7.1.0-beta.tsrs6",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.70.1",
-    "vite": "^8.3.1",
-    "vitest": "^5.0.2",
-    "wrangler": "^4.144.0"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1",
+    "yaml": "^2.9.1"
   },
-  "packageManager": "pnpm@10.26.2",
+  "packageManager": "pnpm@10.34.9",
   "pnpm": {
     "overrides": {
-      "@sveltejs/kit>cookie": "^0.7.2"
+      "source-map-js@<1.2.2": "^1.2.2"
     },
     "onlyBuiltDependencies": [
       "esbuild",
